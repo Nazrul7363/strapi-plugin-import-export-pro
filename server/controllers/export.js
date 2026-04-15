@@ -43,6 +43,20 @@ module.exports = ({ strapi }) => ({
                 return;
             }
 
+            if (format === 'xlsx') {
+                strapi.log.info('[ImportExportPro] Exporting as XLSX...');
+                const XLSX = require('xlsx');
+                const wb = XLSX.utils.book_new();
+                const ws = XLSX.utils.json_to_sheet(transformed);
+                XLSX.utils.book_append_sheet(wb, ws, "Sheet1");
+                const buffer = XLSX.write(wb, { type: 'buffer', bookType: 'xlsx' });
+                ctx.set('Content-disposition', `attachment; filename=export.xlsx`);
+                ctx.set('Content-type', 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+                ctx.body = buffer;
+                strapi.log.info('[ImportExportPro] Export completed successfully.');
+                return;
+            }
+
             strapi.log.info('[ImportExportPro] Exporting as CSV...');
             const { parse } = require('json2csv');
             ctx.body = parse(transformed);

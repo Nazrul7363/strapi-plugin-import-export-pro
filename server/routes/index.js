@@ -17,4 +17,12 @@ module.exports = [
             auth: false,
         },
     },
+    {
+        method: 'POST',
+        path: '/analyze',
+        handler: 'import.analyzeData',
+        config: {
+            auth: false,
+        },
+    },
 ];
