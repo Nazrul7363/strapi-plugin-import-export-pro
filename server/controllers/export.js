@@ -58,8 +58,11 @@ module.exports = ({ strapi }) => ({
             }
 
             strapi.log.info('[ImportExportPro] Exporting as CSV...');
-            const { parse } = require('json2csv');
-            ctx.body = parse(transformed);
+            const { Parser } = require('@json2csv/plainjs');
+            const parser = new Parser();
+            ctx.set('Content-disposition', 'attachment; filename=export.csv');
+            ctx.set('Content-type', 'text/csv; charset=utf-8');
+            ctx.body = parser.parse(transformed);
             strapi.log.info('[ImportExportPro] Export completed successfully.');
         } catch (error) {
             strapi.log.error(`[ImportExportPro] Export failed with error: ${error.message}`);
